@@ -32,10 +32,10 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
-  user:
-    build: ./user
-    image: bikes/user:v1
-    container_name: user
+  users:
+    image: users:v1
+    build: ./users
+    container_name: users
     depends_on:
     - mongodb
     - redis

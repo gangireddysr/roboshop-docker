@@ -60,7 +60,7 @@ services:
     depends_on:
     - rabbitmq
     - cart
-    - user
+    - users
   frontend:
     build: ./frontend
     image: bikes/frontend:v1

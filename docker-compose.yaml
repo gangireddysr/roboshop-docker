@@ -32,10 +32,10 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
-  user:
-    build: ./user
-    image: gangireddysr/user:v1
-    container_name: user
+  users:
+    build: ./users
+    image: gangireddysr/users:v1
+    container_name: users
     depends_on:
     - mongodb
     - redis
@@ -60,7 +60,7 @@ services:
     depends_on:
     - rabbitmq
     - cart
-    - user
+    - users
   frontend:
     build: ./frontend
     image: gangireddysr/frontend:v1
@@ -69,7 +69,7 @@ services:
     - "80:80"
     depends_on:
     - catalogue
-    - user
+    - users
     - cart
     - shipping
     - payment
